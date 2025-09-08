@@ -1,0 +1,62 @@
+import streamlit as st
+
+st.set_page_config(page_title="سفارش دوخت", layout="centered")
+st.title("👗 برنامه سفارش دوخت 👗")
+
+# -----------------------------
+# مرحله ۱: اطلاعات پایه
+# -----------------------------
+st.header("اطلاعات پایه")
+model = st.text_input("چه مدل لباسی می‌خواهید؟ (مثلا مانتو، پیراهن، کت و ...) خودتان توضیح دهید")
+fabric = st.text_input("جنس پارچه مورد نظر خود را بنویسید")
+style = st.text_input("مدل دلخواه: ساده یا مجلسی؟ خودتان توضیح دهید")
+size_type = st.selectbox("سایزبندی", ["آزاد", "طبق اندازه بدن"])
+
+# -----------------------------
+# مرحله ۲: اندازه‌گیری‌های اصلی
+# -----------------------------
+st.header("📏 اندازه‌گیری بدن")
+st.write("نکته: ابتدا نواری دور کمر بسته که گردی کمر مشخص شود و متر روی گودی کمر قرار گیرد.")
+
+chest = st.number_input("1️⃣ دور سینه (سانتی‌متر)", min_value=0.0)
+waist = st.number_input("2️⃣ دور کمر (سانتی‌متر)", min_value=0.0)
+hip = st.number_input("3️⃣ دور باسن (سانتی‌متر)", min_value=0.0)
+front_torso = st.number_input("4️⃣ قد بالاتنه جلو (سانتی‌متر)", min_value=0.0)
+back_torso = st.number_input("   قد بالاتنه پشت (سانتی‌متر)", min_value=0.0)
+front_shoulder = st.number_input("5️⃣ کارور جلو (سانتی‌متر)", min_value=0.0)
+back_shoulder = st.number_input("   کارور پشت (سانتی‌متر)", min_value=0.0)
+half_neck = st.number_input("6️⃣ 1/2 دور گردن (سانتی‌متر)", min_value=0.0)
+
+# -----------------------------
+# مرحله ۳: اندازه‌گیری آستین
+# -----------------------------
+st.header("📏 اندازه‌گیری آستین")
+shoulder_length = st.number_input("1️⃣ قد سرشانه: از گوشه گردن تا اتصال بازو به شانه (سانتی‌متر)", min_value=0.0)
+arm_circumference = st.number_input("2️⃣ دور بازو (سانتی‌متر)", min_value=0.0)
+sleeve_to_elbow = st.number_input("3️⃣ قد آستین تا آرنج (سانتی‌متر)", min_value=0.0)
+sleeve_length = st.number_input("4️⃣ قد آستین کامل (سانتی‌متر)", min_value=0.0)
+wrist = st.number_input("5️⃣ دور مچ (سانتی‌متر)", min_value=0.0)
+
+# -----------------------------
+# نمایش خلاصه کامل
+# -----------------------------
+if st.button("✅ نمایش خلاصه اندازه‌ها"):
+    st.header("خلاصه اطلاعات سفارش")
+    st.write(f"- مدل لباس: {model}")
+    st.write(f"- جنس پارچه: {fabric}")
+    st.write(f"- استایل: {style}")
+    st.write(f"- سایز: {size_type}")
+    st.write(f"- دور سینه: {chest} سانتی‌متر")
+    st.write(f"- دور کمر: {waist} سانتی‌متر")
+    st.write(f"- دور باسن: {hip} سانتی‌متر")
+    st.write(f"- قد بالاتنه جلو: {front_torso} سانتی‌متر")
+    st.write(f"- قد بالاتنه پشت: {back_torso} سانتی‌متر")
+    st.write(f"- کارور جلو: {front_shoulder} سانتی‌متر")
+    st.write(f"- کارور پشت: {back_shoulder} سانتی‌متر")
+    st.write(f"- 1/2 دور گردن: {half_neck} سانتی‌متر")
+    st.write(f"- قد سرشانه: {shoulder_length} سانتی‌متر")
+    st.write(f"- دور بازو: {arm_circumference} سانتی‌متر")
+    st.write(f"- قد آستین تا آرنج: {sleeve_to_elbow} سانتی‌متر")
+    st.write(f"- قد آستین کامل: {sleeve_length} سانتی‌متر")
+    st.write(f"- دور مچ: {wrist} سانتی‌متر")
+    st.success("🎉 اطلاعات کامل شما ثبت شد و آماده طراحی لباس است!")
